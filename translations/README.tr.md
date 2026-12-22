@@ -61,7 +61,7 @@ https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid
 { "response": { "player_count": 42, "result": 1 } }
 ```
 
-İşte bu kadar. Az önce Steam API'yi çağırdınız. Bu URL, [okey.gg](https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified) oyununu ([yilmaz.games](https://yilmaz.games?utm_source=steamworks_api_simplified) tarafından yapılan bir oyunu, merhaba, biz 👋) şu an kaç kişinin oynadığını döndürüyor.
+İşte bu kadar. Az önce Steam API'yi çağırdınız. Bu URL, [okey.gg](https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified&utm_term=steamworks_api_simplified) oyununu ([yilmaz.games](https://yilmaz.games?utm_source=steamworks_api_simplified) tarafından yapılan bir oyunu, merhaba, biz 👋) şu an kaç kişinin oynadığını döndürüyor.
 
 **Kodunuzda** aynı şeyi yaparsınız: bir URL'ye istek atıp yanıtı okursunuz:
 
@@ -227,7 +227,7 @@ Oyunda olan oyuncu sayısını döndürür.
 { "response": { "player_count": 42, "result": 1 } }
 ```
 
-> 💡 **Deneyin:** Bunu tarayıcınıza yapıştırın → [`https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3349960`](https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3349960). Bu [okey.gg](https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified) için anlık oyuncu sayısı. `3349960` yerine kendi App ID'nizi yazın.
+> 💡 **Deneyin:** Bunu tarayıcınıza yapıştırın → [`https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3349960`](https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3349960). Bu [okey.gg](https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified&utm_term=steamworks_api_simplified) için anlık oyuncu sayısı. `3349960` yerine kendi App ID'nizi yazın.
 
 ### Uygulama Detayları (Store API)
 
@@ -748,7 +748,7 @@ Steam, API çağrıları ve mağaza sayfaları için kendi dil kodlarını kulla
 >
 > **Not:** API dil kodları Steamworks istemci tarafı API'lerinde kullanılır. Web API dil kodları ise Steamworks Web API'sinde kullanılır. Tek istisna: İncelemeler endpoint'i (`GetAppReviews`) **API dil kodlarını** kullanır (`tr` değil, `turkish`). `tr` gönderirseniz hiç inceleme gelmez. Ek diller (Afrikanca, Arnavutça, İbranice, Hintçe vb.) sadece mağaza sayfası dil seçimi için mevcuttur ve API'lerde desteklenmez.
 
-> 💡 **İpucu:** URL'ye `?l=` parametresi ekleyerek herhangi bir Steam mağaza sayfasını farklı bir dilde önizleyebilirsiniz. Örneğin: [`store.steampowered.com/app/3349960/okeygg/?l=turkish`](https://store.steampowered.com/app/3349960/okeygg/?l=turkish&utm_source=steamworks_api_simplified) [okey.gg](https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified) mağaza sayfasını Türkçe gösterir. Yukarıdaki tablodan API dil kodlarını kullanın (Web API kodlarını değil).
+> 💡 **İpucu:** URL'ye `?l=` parametresi ekleyerek herhangi bir Steam mağaza sayfasını farklı bir dilde önizleyebilirsiniz. Örneğin: [`store.steampowered.com/app/3349960/okeygg/?l=turkish`](https://store.steampowered.com/app/3349960/okeygg/?l=turkish&utm_source=steamworks_api_simplified&utm_term=steamworks_api_simplified) [okey.gg](https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified&utm_term=steamworks_api_simplified) mağaza sayfasını Türkçe gösterir. Yukarıdaki tablodan API dil kodlarını kullanın (Web API kodlarını değil).
 
 ---
 
@@ -763,7 +763,7 @@ Steam uygulamaları doğrudan satmaz. Her satın alma bir **paket** (package, "s
 2. **"All Associated Packages"** (Tüm İlişkili Paketler) bölümüne bakın
 3. Varsayılan paketiniz genellikle "{Oyun Adı} for Steam" veya benzeri bir isimle listelenir
 
-Örneğin, [okey.gg](https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified) App ID'si `3349960` ve varsayılan Paket ID'si `1185712`'dir.
+Örneğin, [okey.gg](https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified&utm_term=steamworks_api_simplified) App ID'si `3349960` ve varsayılan Paket ID'si `1185712`'dir.
 
 **Bundle'lar** (Paket Grupları) paketlerden farklıdır. Bir bundle, birden fazla paketi indirimli olarak gruplar (örneğin temel oyun + tüm DLC'leri içeren bir "Tam Sürüm"). Bundle'ların kendi Bundle ID'leri vardır ve **Steamworks → Store Page → Bundles** bölümünden yönetilir. Bundle fiyatlandırması, birleşik paket fiyatlarından bundle indirimi çıkarılarak hesaplanır.
 
@@ -783,7 +783,7 @@ Bazı veriler sadece Steamworks Partner Portal web arayüzünde mevcuttur. Bunla
 
 Bu portal sayfaları, veriyi başka yere aktarmanız gerekiyorsa CSV dışa aktarma (export) sunar.
 
-> ⚠️ **İadeler App ID değil, Paket ID'si (Package ID) kullanır.** Steam satın almaları App ID'ye değil, paketlere (packages/subs) göre düzenler. Paket ID'nizi bulmak için [partner.steamgames.com/apps/associated/{appid}](https://partner.steamgames.com/apps/associated/3349960) adresine gidin. Örneğin, [okey.gg](https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified) App ID'si `3349960` ama ana Paket ID'si `1185712`'dir.
+> ⚠️ **İadeler App ID değil, Paket ID'si (Package ID) kullanır.** Steam satın almaları App ID'ye değil, paketlere (packages/subs) göre düzenler. Paket ID'nizi bulmak için [partner.steamgames.com/apps/associated/{appid}](https://partner.steamgames.com/apps/associated/3349960) adresine gidin. Örneğin, [okey.gg](https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified&utm_term=steamworks_api_simplified) App ID'si `3349960` ama ana Paket ID'si `1185712`'dir.
 >
 > Daha fazla bilgi: [Steamworks Paket Dokümantasyonu (Packages Documentation)](https://partner.steamgames.com/doc/store/application/packages)
 
@@ -922,8 +922,8 @@ Bu rehber size zaman kazandırdıysa, bir ⭐ vermeyi düşünün. Diğer indie 
   <br>
   ❤️ ile yapıldı, <a href="https://yilmaz.games?utm_source=steamworks_api_simplified">yilmaz.games</a> tarafından
   <br><br>
-  Bu rehberi <a href="https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified">okey.gg</a> oyunumuz için Steam API'lerini entegre ederken hazırladık.<br>
-  İşinize yaradıysa, bir <a href="https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified">istek listesi</a> eklemeniz küçük bir stüdyo için dünyalara bedel 🙏
+  Bu rehberi <a href="https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified&utm_term=steamworks_api_simplified">okey.gg</a> oyunumuz için Steam API'lerini entegre ederken hazırladık.<br>
+  İşinize yaradıysa, bir <a href="https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified&utm_term=steamworks_api_simplified">istek listesi</a> eklemeniz küçük bir stüdyo için dünyalara bedel 🙏
   <br><br>
   <sub>Son güncelleme: Ekim 2026</sub>
 </p>

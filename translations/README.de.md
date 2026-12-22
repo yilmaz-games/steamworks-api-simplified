@@ -61,7 +61,7 @@ Du siehst dann so etwas:
 { "response": { "player_count": 42, "result": 1 } }
 ```
 
-Das war's. Du hast gerade die Steam-API aufgerufen. Diese URL gibt die Anzahl der Spieler zurück, die gerade [okey.gg](https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified) spielen (ein Spiel von [yilmaz.games](https://yilmaz.games?utm_source=steamworks_api_simplified), hi, das sind wir 👋).
+Das war's. Du hast gerade die Steam-API aufgerufen. Diese URL gibt die Anzahl der Spieler zurück, die gerade [okey.gg](https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified&utm_term=steamworks_api_simplified) spielen (ein Spiel von [yilmaz.games](https://yilmaz.games?utm_source=steamworks_api_simplified), hi, das sind wir 👋).
 
 **In deinem Code** machst du genau dasselbe: eine URL aufrufen und die Antwort lesen:
 
@@ -227,7 +227,7 @@ Gibt die Anzahl der aktuell im Spiel befindlichen Spieler zurück.
 { "response": { "player_count": 42, "result": 1 } }
 ```
 
-> 💡 **Probiere es aus:** Füge das in deinen Browser ein → [`https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3349960`](https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3349960). Das ist die Live-Spielerzahl für [okey.gg](https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified). Ersetze `3349960` mit deiner eigenen App ID.
+> 💡 **Probiere es aus:** Füge das in deinen Browser ein → [`https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3349960`](https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=3349960). Das ist die Live-Spielerzahl für [okey.gg](https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified&utm_term=steamworks_api_simplified). Ersetze `3349960` mit deiner eigenen App ID.
 
 ### App-Details (Store API)
 
@@ -748,7 +748,7 @@ Steam verwendet eigene Sprachcodes für API-Aufrufe und Store-Seiten. Einige dav
 >
 > **Hinweis:** API-Sprachcodes werden mit den clientseitigen Steamworks-APIs verwendet. Web-API-Sprachcodes werden mit der Steamworks Web API verwendet. Eine Ausnahme: Der [Reviews](#reviews)-Endpoint (`GetAppReviews`) verwendet **API-Sprachcodes** (`german`, nicht `de`). Übergibst du `de`, bekommst du null Reviews. Weitere Sprachen (Afrikaans, Albanisch, Hebräisch, Hindi usw.) sind nur für die Store-Seiten-Sprachauswahl verfügbar und werden in APIs nicht unterstützt.
 
-> 💡 **Profi-Tipp:** Du kannst jede Steam-Store-Seite in einer anderen Sprache anzeigen, indem du `?l=` an die URL anhängst. Zum Beispiel: [`store.steampowered.com/app/3349960/okeygg/?l=turkish`](https://store.steampowered.com/app/3349960/okeygg/?l=turkish&utm_source=steamworks_api_simplified) zeigt die [okey.gg](https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified) Store-Seite auf Türkisch. Verwende die API-Sprachcodes aus der Tabelle oben (nicht die Web-API-Codes).
+> 💡 **Profi-Tipp:** Du kannst jede Steam-Store-Seite in einer anderen Sprache anzeigen, indem du `?l=` an die URL anhängst. Zum Beispiel: [`store.steampowered.com/app/3349960/okeygg/?l=turkish`](https://store.steampowered.com/app/3349960/okeygg/?l=turkish&utm_source=steamworks_api_simplified&utm_term=steamworks_api_simplified) zeigt die [okey.gg](https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified&utm_term=steamworks_api_simplified) Store-Seite auf Türkisch. Verwende die API-Sprachcodes aus der Tabelle oben (nicht die Web-API-Codes).
 
 ---
 
@@ -763,7 +763,7 @@ Steam verkauft Apps nicht direkt. Jeder Kauf läuft über ein **Paket** (Package
 2. Schaue unter **"All Associated Packages"** (Alle zugehörigen Pakete)
 3. Dein Standard-Paket heißt normalerweise "{Spielname} for Steam" oder ähnlich
 
-Zum Beispiel hat [okey.gg](https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified) die App ID `3349960` und die Standard-Paket-ID `1185712`.
+Zum Beispiel hat [okey.gg](https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified&utm_term=steamworks_api_simplified) die App ID `3349960` und die Standard-Paket-ID `1185712`.
 
 **Bundles** sind anders als Pakete. Ein Bundle gruppiert mehrere Pakete mit Rabatt zusammen (z.B. eine "Complete Edition" mit Basisspiel + allen DLCs). Bundles haben eine eigene Bundle-ID und werden unter **Steamworks → Store Page → Bundles** verwaltet. Die Bundle-Preise berechnen sich aus den kombinierten Paketpreisen minus dem Bundle-Rabatt.
 
@@ -783,7 +783,7 @@ Manche Daten gibt es nur im Steamworks Partner Portal. Es gibt keine API-Endpoin
 
 Diese Portal-Seiten bieten CSV-Export (CSV Export), falls du die Daten woanders brauchst.
 
-> ⚠️ **Rückerstattungen verwenden die Paket-ID (Package ID), nicht die App ID.** Steam organisiert Käufe nach Paketen (Packages/Subs), nicht nach App ID. Um deine Paket-ID zu finden, gehe zu [partner.steamgames.com/apps/associated/{appid}](https://partner.steamgames.com/apps/associated/3349960). Zum Beispiel hat [okey.gg](https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified) die App ID `3349960`, aber die Paket-ID ist `1185712`.
+> ⚠️ **Rückerstattungen verwenden die Paket-ID (Package ID), nicht die App ID.** Steam organisiert Käufe nach Paketen (Packages/Subs), nicht nach App ID. Um deine Paket-ID zu finden, gehe zu [partner.steamgames.com/apps/associated/{appid}](https://partner.steamgames.com/apps/associated/3349960). Zum Beispiel hat [okey.gg](https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified&utm_term=steamworks_api_simplified) die App ID `3349960`, aber die Paket-ID ist `1185712`.
 >
 > Mehr dazu: [Steamworks Paket-Dokumentation (Packages Documentation)](https://partner.steamgames.com/doc/store/application/packages)
 
@@ -922,8 +922,8 @@ Wenn dir dieser Guide Zeit gespart hat, überleg dir einen ⭐ zu geben. Das hil
   <br>
   Mit ❤️ erstellt von <a href="https://yilmaz.games?utm_source=steamworks_api_simplified">yilmaz.games</a>
   <br><br>
-  Wir haben diesen Guide erstellt, während wir Steam-APIs für unser Spiel <a href="https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified">okey.gg</a> integriert haben.<br>
-  Wenn er dir geholfen hat, bedeutet ein <a href="https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified">Wunschlisten-Eintrag</a> einem kleinen Studio die Welt 🙏
+  Wir haben diesen Guide erstellt, während wir Steam-APIs für unser Spiel <a href="https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified&utm_term=steamworks_api_simplified">okey.gg</a> integriert haben.<br>
+  Wenn er dir geholfen hat, bedeutet ein <a href="https://store.steampowered.com/app/3349960?utm_source=steamworks_api_simplified&utm_term=steamworks_api_simplified">Wunschlisten-Eintrag</a> einem kleinen Studio die Welt 🙏
   <br><br>
   <sub>Letzte Aktualisierung: Oktober 2026</sub>
 </p>
